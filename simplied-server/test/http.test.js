@@ -81,6 +81,8 @@ test('foreign origins are refused (CORS)', async () => {
 test('static site is served; secrets and path traversal are not', async () => {
   const home = await fetch(base + '/'); assert.equal(home.status, 200); assert.match(await home.text(), /SimpliEd/);
   assert.equal((await fetch(base + '/assets/chatbot.js')).status, 200);
+  assert.equal((await fetch(base + '/app')).status, 200);
+  assert.equal((await fetch(base + '/qr')).status, 200);
   for (const p of ['/../simplied-server/server.js', '/%2e%2e/simplied-server/.env.example', '/..%5csimplied-server%5cserver.js', '/.git/config'])
     assert.equal((await fetch(base + p)).status, 404, p);
 });

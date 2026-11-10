@@ -7,7 +7,7 @@ The marketing website for **SimpliEd**, an all-in-one school operating system (s
 
 | Folder | Purpose |
 |---|---|
-| `simplied-site/` | The website: the main `index.html` marketing page plus standalone `app.html` and `qr.html` download pages, with inline CSS/JS and `assets/`. No build step, no framework. |
+| `simplied-site/` | The website: the main `index.html` marketing page plus standalone `app.html` and `qr.html` download pages (also available as `/app` and `/qr`), with inline CSS/JS and `assets/`. No build step, no framework. |
 | `simplied-site/assets/chatbot.js`, `chatbot.css` | The website chatbot (no dependencies). Its setup guide is `assets/README-chatbot.md`. |
 | `simplied-server/` | Node server (no dependencies): serves the site (with brotli/gzip compression) plus `POST /api/chat` (the AI assistant: Gemini, rules-engine fallback). See its `README.md`. 44 tests: `npm test`. |
 | `simplied-qa/` | Playwright QA scripts and how to run them. See its `README.md`. |
