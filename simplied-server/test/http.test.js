@@ -83,6 +83,7 @@ test('static site is served; secrets and path traversal are not', async () => {
   assert.equal((await fetch(base + '/assets/chatbot.js')).status, 200);
   assert.equal((await fetch(base + '/app')).status, 200);
   assert.equal((await fetch(base + '/qr')).status, 200);
+  assert.match(await (await fetch(base + '/qr')).text(), /Download Attendance App/);
   for (const p of ['/../simplied-server/server.js', '/%2e%2e/simplied-server/.env.example', '/..%5csimplied-server%5cserver.js', '/.git/config'])
     assert.equal((await fetch(base + p)).status, 404, p);
 });

@@ -121,7 +121,8 @@ const server = http.createServer((req, res) => {
   }
   if (pathname === '/api/health') return send(res, 200, chatService.status());
   if (req.method !== 'GET' && req.method !== 'HEAD') return send(res, 405, 'Method not allowed');
-  serveStatic(req, res, pathname);
+  const cleanPage = { '/app': '/app.html', '/qr': '/qr.html' }[pathname] || pathname;
+  serveStatic(req, res, cleanPage);
 });
 server.requestTimeout = 30e3;
 server.headersTimeout = 15e3;
