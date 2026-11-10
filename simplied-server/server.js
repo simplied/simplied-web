@@ -78,12 +78,23 @@ function serveStatic(req, res, pathname) {
   let rel;
   try { rel = decodeURIComponent(pathname); } catch { return send(res, 400, 'Bad request'); }
   if (rel.endsWith('/')) rel += 'index.html';
-  const file = path.resolve(CFG.siteDir, '.' + rel);
+  let file = path.resolve(CFG.siteDir, '.' + rel);
   if (!file.startsWith(CFG.siteDir + path.sep) || /(^|[\\/])\./.test(path.relative(CFG.siteDir, file))) return send(res, 404, 'Not found');
   // clean URLs: /terms-and-conditions serves terms-and-conditions.html
   if (!path.extname(file)) { const alt = file + '.html'; if (fs.existsSync(alt)) return serveStatic(req, res, pathname + '.html'); }
   fs.stat(file, (err, st) => {
+    if ((err || !st.isFile()) && !path.extname(rel)) {
+      file += '.html';
+      return serveResolvedStatic(req, res, file);
+    }
     if (err || !st.isFile()) return send(res, 404, 'Not found');
+    serveResolvedStatic(req, res, file, st);
+  });
+}
+
+function serveResolvedStatic(req, res, file, knownStat) {
+  const respond = st => {
+    if (!st.isFile()) return send(res, 404, 'Not found');
     const ae = String(req.headers['accept-encoding'] || '');
     const enc = COMPRESSIBLE.test(file) && st.size > 1024 ? (/\bbr\b/.test(ae) ? 'br' : /\bgzip\b/.test(ae) ? 'gzip' : null) : null;
     const body = enc ? compressed(file, st, enc) : null;
@@ -95,6 +106,11 @@ function serveStatic(req, res, pathname) {
     if (req.method === 'HEAD') return res.end();
     if (body) return res.end(body);
     fs.createReadStream(file).pipe(res);
+  };
+  if (knownStat) return respond(knownStat);
+  fs.stat(file, (err, st) => {
+    if (err || !st.isFile()) return send(res, 404, 'Not found');
+    respond(st);
   });
 }
 
@@ -107,7 +123,8 @@ const server = http.createServer((req, res) => {
   }
   if (pathname === '/api/health') return send(res, 200, chatService.status());
   if (req.method !== 'GET' && req.method !== 'HEAD') return send(res, 405, 'Method not allowed');
-  serveStatic(req, res, pathname);
+  const cleanPage = { '/app': '/app.html', '/qr': '/qr.html' }[pathname] || pathname;
+  serveStatic(req, res, cleanPage);
 });
 server.requestTimeout = 30e3;
 server.headersTimeout = 15e3;
