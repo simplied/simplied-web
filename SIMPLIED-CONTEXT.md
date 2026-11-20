@@ -7,7 +7,7 @@ The marketing website for **SimpliEd**, an all-in-one school operating system (s
 
 | Folder | Purpose |
 |---|---|
-| `simplied-site/` | The website. Main page `index.html` (inline CSS and JS, ~2,600 lines), plus standalone pages `terms-and-conditions.html` and `privacy-policy.html` (same nav and footer as the main page, standalone inline CSS, no Pakistan/em dash) and the app download pages `app.html` and `qr.html`, plus `assets/`. The server also serves them without `.html`: `/terms-and-conditions`, `/privacy-policy`, `/app`, `/qr`. No build step, no framework. |
+| `simplied-site/` | The website. Main page `index.html` (inline CSS and JS, ~2,600 lines), plus standalone pages `careers.html` (open roles come from `careers.json`, see below), `terms-and-conditions.html` and `privacy-policy.html` (same nav and footer as the main page, standalone inline CSS, no Pakistan/em dash) and the app download pages `app.html` and `qr.html`, plus `assets/`. The server also serves them without `.html`: `/careers`, `/terms-and-conditions`, `/privacy-policy`, `/app`, `/qr`. No build step, no framework. |
 | `simplied-site/assets/chatbot.js`, `chatbot.css` | The website chatbot (no dependencies). Its setup guide is `assets/README-chatbot.md`. |
 | `simplied-server/` | Node server (no dependencies): serves the site (with brotli/gzip compression) plus `POST /api/chat` (the AI assistant: Gemini, rules-engine fallback). See its `README.md`. 44 tests: `npm test`. |
 | `simplied-qa/` | Playwright QA scripts and how to run them. See its `README.md`. |
@@ -20,7 +20,7 @@ The marketing website for **SimpliEd**, an all-in-one school operating system (s
 - Restart the Node server after editing `simplied-server/` files. Site files are served live.
 
 ## Page structure (top to bottom)
-The nav (`#nav`) holds: Why SimpliEd · Product · Approach · Impact · Compare · Customers · **Book a Demo** (`#navCta`). Phones get a ☰ menu built from the same links. Anchors land at `top = 84px` (`--nav-h`). The scrolled desktop nav must stay at or under 84px.
+The nav (`#nav`) holds: Why SimpliEd · Product · Approach · Impact · Compare · Customers · Careers (`careers.html`, the only cross-page link) · **Book a Demo** (`#navCta`). Between 901px and 1000px the logo wordmark drops from 38px to 30px and the pills tighten (13px, 5px padding, `white-space:nowrap`) so all eight items stay on one row. Phones get a ☰ menu built from the same links. Anchors land at `top = 84px` (`--nav-h`). The scrolled desktop nav must stay at or under 84px.
 
 1. **Hero** `#hero`: "For modern schools · All-in-one school *operating system*." The final full stop is a separate white `.blink-dot` that blinks; it must stay outside `.grad-text`, otherwise background-clip keeps it visible.
    - CTAs: Book a Demo (`#heroCta` → `#get-in-touch`) and See it in action (→ `#admin`).
@@ -48,10 +48,24 @@ The nav (`#nav`) holds: Why SimpliEd · Product · Approach · Impact · Compare
 13. **Contact Us** `#get-in-touch`: an illustrated decision-maker panel and a short form.
     - Topics: Book a demo / Get pricing / Ask a question.
     - Fields: name, role, school, email (all required); phone and message (optional).
+    - An **optional, unticked-by-default SMS consent checkbox** (`#ctSms`, `.ct-consent`) sits above the submit button. It is sent as `smsConsent` (true/false) to `leadEndpoint`, and adds an "SMS messages: agreed" line to the mailto body when ticked. It must never be required or pre-ticked.
     - The card must fit one screen at 1024×768 and larger.
     - Without a backend the form opens a pre-filled `mailto:` and honestly says "Press Send". If `window.SIMPLIED_CHAT.leadEndpoint` is set, it POSTs instead.
     - Every "Book a Demo" link goes here and preselects "Book a demo" (`data-ct="demo"`).
 14. **Footer**: brand, four link columns, the © line, and **Privacy Policy** (`privacy-policy.html`) and **Terms and Conditions** (`terms-and-conditions.html`), both local pages.
+    - The Contact column links to **Careers** (`careers.html`; the Node server and Vercel also serve it as `/careers`).
+
+## Careers page (`careers.html`, `/careers`)
+A standalone page in the main site's style (the shared CSS is copied inline, since there is no build step). The nav is the main page's nav with links back to its sections (`index.html#why` ...), the **Careers** item marked `aria-current="page"` and the ☰ menu on phones; Book a Demo goes to `index.html#get-in-touch`. The footer is the main page's footer (brand wordmark, WhatsApp and international numbers, local Privacy/Terms links). All links and asset paths are relative, so the page works on the Node server, Vercel and the plain Python server.
+1. **Hero**: "Careers at SimpliEd · Help build the operating system for *modern schools*." (blinking dot, dot-grid background, no web canvas). CTAs: See open roles (`#open-roles`, shows the count once roles exist) and Send a general application (`#apply`).
+2. **Why work here** `#why-work`: six value cards (Educator-led, One product many problems, Real ownership, Mobile-first by design, Room to grow, Respect for teachers).
+3. **Where you could fit** `#teams`: four areas (Engineering, Product and Design, Customer Success, Sales and Partnerships).
+4. **Open roles** `#open-roles`: loaded at runtime with `fetch('careers.json', {cache:'no-cache'})` from **`simplied-site/careers.json`**, so roles are maintained there and the HTML never changes. Fields per role: `title` (required), `area`, `type`, `location`, `summary`, `responsibilities[]`, `requirements[]` (the two lists sit under a "View details" disclosure), `open` (false hides the role). The file also holds `areas` (fills the form's "Area of interest" dropdown), a `_how_to` note and a `_template` role to copy. The owner's guide is `assets/README-careers.md`. An empty list, or a failed fetch, shows the "No open roles right now" card; when the page is not served over http(s) (opened from disk) that card adds a yellow note explaining that roles only load through a server (the owner chose to keep it that way on 2026-11-20). Each role's Apply button jumps to the form and pre-fills the role (a removable "Applying for" pill) and the area.
+5. **Apply** `#apply`: a navy band with a white card. Left: three steps plus email, WhatsApp and the international number. Right: a "General application" form (name, email, area of interest required; LinkedIn or portfolio and a message optional). **No backend, no file upload:** submitting opens a pre-filled `mailto:` to info@simpliedtech.com with the subject "Application - {role or area} - {name}" and asks the visitor to attach their CV in their email app and press Send. The owner knows a CV upload would need a form service or a server endpoint and chose to keep mailto for now (2026-11-20). It does not use `leadEndpoint`.
+- The chatbot loads on this page too (same `SIMPLIED_CHAT` settings as the main page).
+- The Node server maps `/careers` to `careers.html` (`cleanPage` in `server.js`; the generic `.html` fallback covers it too) and serves `.json` with `Cache-Control: no-cache` so edits to `careers.json` show at once (both covered by `http.test.js`); Vercel's `cleanUrls` does the same for the URL.
+- `simplied-qa/ia_test.js` only checks `#` links in the nav and menu, so the cross-page Careers link is skipped.
+- Verified on 2026-11-19/20 in the built-in browser at 320, 375, 901, 1024 and 1440: no horizontal overflow, no tap target under 44px on touch widths, no console errors. Playwright is not installed on this Mac, so `qgate.js` / `axe_scan.js` were not run.
 
 Contact details used everywhere: **info@simpliedtech.com**, **+92 331 7734499** (WhatsApp), **+1 401 598 2498** (international).
 
@@ -117,3 +131,4 @@ Contact details used everywhere: **info@simpliedtech.com**, **+92 331 7734499** 
 - `leadEndpoint` / CRM: no backend for leads yet (mailto fallback).
 - Possibly self-host the fonts for faster first paint.
 - The brand film in `simplied-video/` uses old copy and could be re-rendered.
+- Careers page: add roles in `simplied-site/careers.json`, never in the HTML. On 2026-11-20 it held the `_template` role (Flutter Engineer) copied in by the owner with placeholder text; replace or remove it before it goes live.

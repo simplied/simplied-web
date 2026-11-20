@@ -84,6 +84,9 @@ test('static site is served; secrets and path traversal are not', async () => {
   assert.equal((await fetch(base + '/app')).status, 200);
   assert.equal((await fetch(base + '/qr')).status, 200);
   assert.match(await (await fetch(base + '/qr')).text(), /Download Attendance App/);
+  assert.match(await (await fetch(base + '/careers')).text(), /Careers at SimpliEd/);
+  const roles = await fetch(base + '/careers.json'); assert.equal(roles.status, 200); assert.equal(roles.headers.get('cache-control'), 'no-cache');
+  assert.ok(Array.isArray((await roles.json()).roles), 'careers.json has a roles list');
   for (const p of ['/../simplied-server/server.js', '/%2e%2e/simplied-server/.env.example', '/..%5csimplied-server%5cserver.js', '/.git/config'])
     assert.equal((await fetch(base + p)).status, 404, p);
 });

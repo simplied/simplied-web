@@ -1,0 +1,29 @@
+{
+  "_how_to": "This file controls the Open roles list on the careers page. To publish a role: copy _template into the roles list, fill it in and keep open: true. To close a role: set open to false or delete it. While roles is empty the page shows the 'No open roles right now' card. Keep area equal to one of the entries in areas. Save the file and reload the page: nothing else needs to change. Full guide: assets/README-careers.md",
+  "updated": "2026-11-19",
+  "areas": [
+    "Engineering",
+    "Product and Design",
+    "Customer Success",
+    "Sales and Partnerships",
+    "Other"
+  ],
+  "roles": [
+  ],
+  "_template": {
+    "title": "Flutter Engineer",
+    "area": "Engineering",
+    "type": "Full-time",
+    "location": "On-site",
+    "summary": "One or two lines on what this role is about and who it is for.",
+    "responsibilities": [
+      "What the person will do, one item per line",
+      "Another responsibility"
+    ],
+    "requirements": [
+      "What you look for, one item per line",
+      "Another requirement"
+    ],
+    "open": true
+  }
+}

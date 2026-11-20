@@ -99,7 +99,7 @@ function serveResolvedStatic(req, res, file, knownStat) {
     const enc = COMPRESSIBLE.test(file) && st.size > 1024 ? (/\bbr\b/.test(ae) ? 'br' : /\bgzip\b/.test(ae) ? 'gzip' : null) : null;
     const body = enc ? compressed(file, st, enc) : null;
     res.writeHead(200, { ...SEC, 'Content-Type': TYPES[path.extname(file).toLowerCase()] || 'application/octet-stream', 'Content-Length': body ? body.length : st.size,
-                         'Cache-Control': /\.(html)$/.test(file) ? 'no-cache' : 'public, max-age=3600', Vary: 'Accept-Encoding',
+                         'Cache-Control': /\.(html|json)$/.test(file) ? 'no-cache' : 'public, max-age=3600', Vary: 'Accept-Encoding',   /* html + careers.json: edits show at once */
                          ...(enc ? { 'Content-Encoding': enc } : {}),
                          // lets chatbot.js know this page is served alongside the assistant API (no extra request needed)
                          ...(/\.html$/.test(file) ? { 'Server-Timing': 'simplied-assistant' } : {}) });
@@ -123,7 +123,7 @@ const server = http.createServer((req, res) => {
   }
   if (pathname === '/api/health') return send(res, 200, chatService.status());
   if (req.method !== 'GET' && req.method !== 'HEAD') return send(res, 405, 'Method not allowed');
-  const cleanPage = { '/app': '/app.html', '/qr': '/qr.html' }[pathname] || pathname;
+  const cleanPage = { '/app': '/app.html', '/qr': '/qr.html', '/careers': '/careers.html' }[pathname] || pathname;
   serveStatic(req, res, cleanPage);
 });
 server.requestTimeout = 30e3;

@@ -105,6 +105,8 @@ nav.scrolled{background:rgba(13,2,48,.85);backdrop-filter:blur(14px);padding:8px
 .nav-links{margin-left:auto}
 .nav-cta{padding:10px 20px;font-size:14px}
 @media(max-width:1080px){.nav-links a:not(.nav-cta){padding:11px 7px;font-size:13.5px}}
+/* Careers adds an eighth nav item: a smaller logo and tighter pills keep everything on one row down to 901px */
+@media(min-width:901px) and (max-width:1000px){.nav-logo{height:30px}.nav-links{gap:3px}.nav-links a:not(.nav-cta){padding:11px 5px;font-size:13px;white-space:nowrap}.nav-links .nav-cta{margin-left:8px}}
 @media(max-width:900px){.nav-links a:not(.nav-cta){display:none}.nav-links .nav-cta{display:none}}   /* Book a Demo lives in the ☰ menu on small screens */
 /* small-screen menu */
 .nav-toggle{display:none;flex:none;width:44px;height:44px;margin-left:10px;border-radius:12px;border:1.5px solid rgba(255,255,255,.3);background:transparent;cursor:pointer;align-items:center;justify-content:center}
@@ -608,6 +610,8 @@ section.block{padding:100px 0}
 .ct-field [aria-invalid="true"]{border-color:#d93a2b;background:#fff}
 .ct-err{min-height:0;font-size:12.5px;font-weight:600;color:#d93a2b}
 .ct-err:empty{display:none}
+.ct-consent{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;font-size:13px;line-height:1.4;color:var(--mut)}   /* optional SMS opt-in; the whole row is the tap target */
+.ct-consent input{flex:none;width:18px;height:18px;margin:0;accent-color:var(--navy);cursor:pointer}
 .ct-submit{justify-content:center;min-height:50px;margin-top:4px;width:100%;font-size:15.5px}
 .ct-submit:hover{background:#25106a;transform:translateY(-1px)}
 .ct-submit[disabled]{opacity:.6;cursor:default;transform:none}
@@ -631,6 +635,7 @@ section.block{padding:100px 0}
 
 /* fits one screen: tight top padding so "Book a Demo" lands with the whole card visible */
 .contact-us.block{padding:50px 0 64px}   /* clears the promise section's wave edge */
+@media(min-width:961px) and (max-height:760px){ .ct-consent{margin:-8px 0} }   /* short laptops (1280x720): keeps the card on one screen */
 @media(max-width:960px){
   .ct-row{grid-template-columns:1fr}                 /* two-column card, single-column fields */
   .ct-side{padding:24px 24px}
@@ -1243,6 +1248,7 @@ footer{background:#0a0126;color:#fff;padding:64px 0 30px}
       <a href="#impact" data-spy="impact">Impact</a>
       <a href="#versus" data-spy="versus">Compare</a>
       <a href="#testimonials" data-spy="testimonials">Customers</a>
+      <a href="careers.html">Careers</a>
       <a href="#get-in-touch" data-ct="demo" class="btn btn-cta-hl nav-cta is-hidden" id="navCta">Book a Demo</a>
     </div>
     <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navPanel"><span></span></button>
@@ -1842,6 +1848,7 @@ footer{background:#0a0126;color:#fff;padding:64px 0 30px}
             <div class="ct-field"><label for="ctPhone">Phone <span class="ct-opt">(optional)</span></label><input id="ctPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" /><small class="ct-err" id="ctPhoneErr"></small></div>
             <div class="ct-field"><label for="ctMsg">Message <span class="ct-opt">(optional)</span></label><input id="ctMsg" name="message" maxlength="300" placeholder="Anything we should know?" /></div>
           </div>
+          <label class="ct-consent" for="ctSms"><input id="ctSms" name="smsConsent" type="checkbox" /><span>I agree to receive SMS messages from SimpliEd regarding product information, updates, and demo invitations.</span></label>
           <button type="submit" class="btn btn-dark ct-submit" id="ctSubmit"><span>Request a demo</span></button>
           <p class="ct-note">We only use your details to reply to your request.</p>
           <div class="ct-status" id="ctStatus" role="status" aria-live="polite"></div>
@@ -1868,7 +1875,7 @@ footer{background:#0a0126;color:#fff;padding:64px 0 30px}
         <div class="foot-col"><h2>Customers</h2>
           <a href="#trust">Our clients</a><a href="#testimonials">Customer stories</a><a href="#versus">Compare</a></div>
         <div class="foot-col foot-contact-col"><h2>Contact</h2>
-          <a href="#get-in-touch">Contact us</a><a href="mailto:info@simpliedtech.com">info@simpliedtech.com</a><a href="https://wa.me/923317734499?text=Hi%20SimpliEd%2C%20I%20have%20a%20question%20and%20would%20like%20some%20help." target="_blank" rel="noopener">+92&nbsp;331&nbsp;7734499 (WhatsApp)</a><a href="tel:+14015982498">+1 401 598 2498</a><!-- <a href="tel:+923317734499">+92 331 7734499</a><a href="tel:+923092442950">+92 309 2442950</a> --></div>
+          <a href="#get-in-touch">Contact us</a><a href="careers.html">Careers</a><a href="mailto:info@simpliedtech.com">info@simpliedtech.com</a><a href="https://wa.me/923317734499?text=Hi%20SimpliEd%2C%20I%20have%20a%20question%20and%20would%20like%20some%20help." target="_blank" rel="noopener">+92&nbsp;331&nbsp;7734499 (WhatsApp)</a><a href="tel:+14015982498">+1 401 598 2498</a><!-- <a href="tel:+923317734499">+92 331 7734499</a><a href="tel:+923092442950">+92 309 2442950</a> --></div>
       </div>
     </div>
     <div class="foot-bar"><span>© 2026 SimpliEd. Built For Educators, By Educators.</span><span class="foot-legal-links"><a href="privacy-policy.html" class="foot-legal">Privacy Policy</a><a href="terms-and-conditions.html" class="foot-legal">Terms and Conditions</a></span></div>
@@ -2056,9 +2063,9 @@ addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>40));
     const bad=Object.keys(rules).filter(id=>!check(id));
     if(bad.length){ $(bad[0]).focus(); return; }
     const d={topic:topic(),name:$('ctName').value.trim(),role:$('ctRole').value,school:$('ctSchool').value.trim(),email:$('ctEmail').value.trim(),
-             phone:$('ctPhone').value.trim(),message:$('ctMsg').value.trim()};
+             phone:$('ctPhone').value.trim(),message:$('ctMsg').value.trim(),smsConsent:$('ctSms').checked};
     const first=d.name.split(' ')[0], esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-    const body=`Hello SimpliEd team,\n\nRequest: ${TOPICS[d.topic][1]}\nName: ${d.name}\nRole: ${d.role}\nSchool: ${d.school}\nEmail: ${d.email}${d.phone?'\nPhone: '+d.phone:''}${d.message?'\n\n'+d.message:''}\n\nThank you.`;
+    const body=`Hello SimpliEd team,\n\nRequest: ${TOPICS[d.topic][1]}\nName: ${d.name}\nRole: ${d.role}\nSchool: ${d.school}\nEmail: ${d.email}${d.phone?'\nPhone: '+d.phone:''}${d.smsConsent?'\nSMS messages: agreed':''}${d.message?'\n\n'+d.message:''}\n\nThank you.`;
     const mailto=`mailto:${EMAIL}?subject=${encodeURIComponent(TOPICS[d.topic][1]+' - '+d.school)}&body=${encodeURIComponent(body)}`;
     const endpoint=(window.SIMPLIED_CHAT||{}).leadEndpoint;
     status.className='ct-status'; status.textContent='';

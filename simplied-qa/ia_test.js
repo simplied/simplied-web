@@ -8,7 +8,7 @@ const { chromium } = require('playwright'); const path = require('path');
   const broken = await p.evaluate(() => [...document.querySelectorAll('a[href^="#"]')].map(a => a.getAttribute('href')).filter(h => h.length > 1 && !document.getElementById(h.slice(1))));
   console.log('broken in-page links:', broken.length ? broken : 'none');
   // 2) click every desktop nav + footer + CTA link; target should land just under the fixed nav
-  const sel = ['.nav-links a:not(.nav-cta)', '.foot-nav a[href^="#"]', '#heroCta', '.hero-cta .btn-ghost', '.foot-cta'];
+  const sel = ['.nav-links a[href^="#"]:not(.nav-cta)', '.foot-nav a[href^="#"]', '#heroCta', '.hero-cta .btn-ghost', '.foot-cta'];
   const results = [];
   for (const s of sel) {
     const n = await p.locator(s).count();
@@ -38,11 +38,11 @@ const { chromium } = require('playwright'); const path = require('path');
   p = await b.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
   await p.goto('http://127.0.0.1:5500/index.html?v=' + Date.now(), { waitUntil: 'networkidle' });
   await p.addStyleTag({ content: 'html{scroll-behavior:auto!important}' });
-  const items = await p.evaluate(() => [...document.querySelectorAll('#navPanel a')].map(a => a.textContent.trim() + '→' + a.getAttribute('href')));
+  const items = await p.evaluate(() => [...document.querySelectorAll('#navPanel a[href^="#"]')].map(a => a.textContent.trim() + '→' + a.getAttribute('href')));
   const mres = [];
   for (let i = 0; i < items.length; i++) {
     await p.evaluate(() => scrollTo(0, 0)); await p.click('#navToggle'); await p.waitForTimeout(300);
-    const a = p.locator('#navPanel a').nth(i); const href = await a.getAttribute('href'); await a.tap(); await p.waitForTimeout(300);
+    const a = p.locator('#navPanel a[href^="#"]').nth(i); const href = await a.getAttribute('href'); await a.tap(); await p.waitForTimeout(300);
     const r = await p.evaluate(h => ({ top: Math.round(document.getElementById(h.slice(1)).getBoundingClientRect().top), open: document.getElementById('nav').classList.contains('open') }), href);
     mres.push(`${items[i].padEnd(26)} top=${r.top} menuClosed=${!r.open}`);
   }
