@@ -48,7 +48,7 @@ The nav (`#nav`) holds: Why SimpliEd · Product · Approach · Impact · Compare
 13. **Contact Us** `#get-in-touch`: an illustrated decision-maker panel and a short form.
     - Topics: Book a demo / Get pricing / Ask a question.
     - Fields: name, role, school, email (all required); phone and message (optional).
-    - An **optional, unticked-by-default SMS consent checkbox** (`#ctSms`, `.ct-consent`) sits above the submit button. It is sent as `smsConsent` (true/false) to `leadEndpoint`, and adds an "SMS messages: agreed" line to the mailto body when ticked. It must never be required or pre-ticked.
+    - An **optional, unticked-by-default SMS consent checkbox** (`#ctSms`, `.ct-consent`) sits above the submit button. It is sent as `smsConsent` (true/false) to `leadEndpoint`, and adds an "SMS messages: agreed" line to the mailto body when ticked. It must never be required or pre-ticked. Its label carries the SMS disclosure (frequency, rates, HELP/STOP) and links to `privacy-policy.html` and `terms-and-conditions.html` (new tab, so the form is not lost).
     - The card must fit one screen at 1024×768 and larger.
     - Without a backend the form opens a pre-filled `mailto:` and honestly says "Press Send". If `window.SIMPLIED_CHAT.leadEndpoint` is set, it POSTs instead.
     - Every "Book a Demo" link goes here and preselects "Book a demo" (`data-ct="demo"`).

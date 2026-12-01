@@ -611,6 +611,7 @@ section.block{padding:100px 0}
 .ct-err{min-height:0;font-size:12.5px;font-weight:600;color:#d93a2b}
 .ct-err:empty{display:none}
 .ct-consent{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;font-size:13px;line-height:1.4;color:var(--mut)}   /* optional SMS opt-in; the whole row is the tap target */
+.ct-consent a{color:var(--navy);font-weight:600;text-decoration:underline;text-underline-offset:2px}
 .ct-consent input{flex:none;width:18px;height:18px;margin:0;accent-color:var(--navy);cursor:pointer}
 .ct-submit{justify-content:center;min-height:50px;margin-top:4px;width:100%;font-size:15.5px}
 .ct-submit:hover{background:#25106a;transform:translateY(-1px)}
@@ -1848,9 +1849,9 @@ footer{background:#0a0126;color:#fff;padding:64px 0 30px}
             <div class="ct-field"><label for="ctPhone">Phone <span class="ct-opt">(optional)</span></label><input id="ctPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" /><small class="ct-err" id="ctPhoneErr"></small></div>
             <div class="ct-field"><label for="ctMsg">Message <span class="ct-opt">(optional)</span></label><input id="ctMsg" name="message" maxlength="300" placeholder="Anything we should know?" /></div>
           </div>
-          <label class="ct-consent" for="ctSms"><input id="ctSms" name="smsConsent" type="checkbox" /><span>I agree to receive SMS messages from SimpliEd regarding product information, updates, and demo invitations.</span></label>
+          <label class="ct-consent" for="ctSms"><input id="ctSms" name="smsConsent" type="checkbox" /><span>I agree to receive marketing texts from SimpliEd about product info, updates & demo invitations. Up to 4 msgs/month. Msg & data rates may apply. Reply HELP for help, STOP to opt out. Consent is not a condition of purchase. See our <a href="privacy-policy.html" target="_blank" rel="noopener">Privacy Policy</a> and <a href="terms-and-conditions.html" target="_blank" rel="noopener">Terms</a>.</span></label>
           <button type="submit" class="btn btn-dark ct-submit" id="ctSubmit"><span>Request a demo</span></button>
-          <p class="ct-note">We only use your details to reply to your request.</p>
+          <p class="ct-note">We use your details to respond to your request. If you opt in to SMS above, we’ll also send occasional product updates and demo invitations.</p>
           <div class="ct-status" id="ctStatus" role="status" aria-live="polite"></div>
         </form>
       </div>

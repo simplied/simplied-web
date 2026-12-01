@@ -9,3 +9,5 @@ simplied-qa/out/
 # deployment bundles are built locally, never committed
 *.tar
 .DS_Store
+simplied-site/.DS_Store
+.claude/*
